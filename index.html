@@ -20,6 +20,80 @@ a:focus-visible{outline:2px solid #F4EBDD;outline-offset:3px}
 .lift:hover{transform:translateY(-4px);border-color:#7A6350}
 .tile img{transition:transform .6s ease}
 .tile:hover img{transform:scale(1.05)}
+
+/* MENU DI NATALE - POPUP */
+.xmas-overlay{position:fixed;inset:0;background:rgba(6,10,8,.8);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:24px;z-index:9999;opacity:0;visibility:hidden;transition:opacity .35s ease;box-sizing:border-box}
+.xmas-overlay.xmas-open{opacity:1;visibility:visible}
+.xmas-modal{position:relative;width:min(640px,100%);max-height:min(88vh,800px);background:#0E2A1F;border:2px solid #E8C25A;border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px) scale(.96);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.3),opacity .35s ease;font-family:'DM Sans',system-ui,sans-serif}
+.xmas-overlay.xmas-open .xmas-modal{transform:translateY(0) scale(1);opacity:1}
+.xmas-modal.xmas-intro{animation:xmasGlow 1s ease-in-out 3}
+@keyframes xmasGlow{0%,100%{box-shadow:0 30px 90px rgba(0,0,0,.6);border-color:#E8C25A}50%{box-shadow:0 0 0 8px rgba(200,16,46,.35),0 30px 90px rgba(0,0,0,.6);border-color:#C8102E}}
+.xmas-stripe{height:10px;flex-shrink:0;background:repeating-linear-gradient(135deg,#C8102E 0 14px,#F4EBDD 14px 28px)}
+.xmas-lights{display:flex;justify-content:space-around;align-items:center;padding:10px 20px 0;flex-shrink:0}
+.xmas-light{width:9px;height:9px;border-radius:50%;animation:xmasLightGlow 2.4s ease-in-out infinite}
+.xmas-light:nth-child(3n+1){background:#E8C25A;box-shadow:0 0 7px 2px rgba(232,194,90,.75)}
+.xmas-light:nth-child(3n+2){background:#C8102E;box-shadow:0 0 7px 2px rgba(200,16,46,.75);animation-delay:.3s}
+.xmas-light:nth-child(3n+3){background:#2F8F5B;box-shadow:0 0 7px 2px rgba(47,143,91,.75);animation-delay:.6s}
+@keyframes xmasLightGlow{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.xmas-modal.xmas-intro .xmas-light{animation:xmasLightBlink .4s steps(1) infinite}
+@keyframes xmasLightBlink{0%,100%{opacity:1;transform:scale(1.2)}50%{opacity:.3;transform:scale(.8)}}
+.xmas-close{position:absolute;top:18px;right:16px;width:40px;height:40px;border-radius:50%;background:#0A1F17;border:1.5px solid #E8C25A;color:#FFF6E9;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:transform .2s ease,border-color .2s ease;padding:0}
+.xmas-close:hover{transform:scale(1.08) rotate(90deg);border-color:#C8102E}
+.xmas-modal-header{position:relative;padding:22px 32px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0;overflow:hidden}
+.xmas-ornaments{position:absolute;top:0;left:0;right:0;height:60px;pointer-events:none}
+.xmas-ornament{position:absolute;top:-36px;width:18px;height:22px;border-radius:50% 50% 46% 46%;transform-origin:top center;animation:xmasSwing 3.2s ease-in-out infinite}
+.xmas-ornament::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:2px;height:9px;background:#C79A3A}
+.xmas-ornament:nth-child(1){left:14%;background:#C8102E;animation-delay:.1s}
+.xmas-ornament:nth-child(2){left:38%;background:#E8C25A;animation-delay:.5s}
+.xmas-ornament:nth-child(3){left:62%;background:#2F8F5B;animation-delay:.2s}
+.xmas-ornament:nth-child(4){left:85%;background:#E8C25A;animation-delay:.7s}
+@keyframes xmasSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.xmas-modal.xmas-intro .xmas-ornament{animation:xmasOrnamentDrop .7s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes xmasOrnamentDrop{0%{top:-70px;opacity:0;transform:rotate(0deg)}55%{top:-30px;opacity:1}100%{top:-36px;transform:rotate(-7deg)}}
+.xmas-modal.xmas-intro .xmas-ornament:nth-child(1){animation-delay:.1s}
+.xmas-modal.xmas-intro .xmas-ornament:nth-child(2){animation-delay:.25s}
+.xmas-modal.xmas-intro .xmas-ornament:nth-child(3){animation-delay:.4s}
+.xmas-modal.xmas-intro .xmas-ornament:nth-child(4){animation-delay:.55s}
+.xmas-snow{position:absolute;inset:0;pointer-events:none}
+.xmas-flake{position:absolute;top:-10px;border-radius:50%;background:#FFF6E9;opacity:0;animation:xmasSnowFall linear infinite}
+.xmas-flake:nth-child(1){left:4%;width:4px;height:4px;animation-duration:6s;animation-delay:0s}
+.xmas-flake:nth-child(2){left:15%;width:6px;height:6px;animation-duration:7.5s;animation-delay:1.2s}
+.xmas-flake:nth-child(3){left:26%;width:3px;height:3px;animation-duration:5.5s;animation-delay:.6s}
+.xmas-flake:nth-child(4){left:37%;width:5px;height:5px;animation-duration:8s;animation-delay:2s}
+.xmas-flake:nth-child(5){left:48%;width:4px;height:4px;animation-duration:6.5s;animation-delay:.3s}
+.xmas-flake:nth-child(6){left:59%;width:6px;height:6px;animation-duration:7s;animation-delay:1.8s}
+.xmas-flake:nth-child(7){left:70%;width:3px;height:3px;animation-duration:5s;animation-delay:1s}
+.xmas-flake:nth-child(8){left:81%;width:5px;height:5px;animation-duration:7.2s;animation-delay:2.4s}
+.xmas-flake:nth-child(9){left:92%;width:4px;height:4px;animation-duration:6.8s;animation-delay:.9s}
+.xmas-flake:nth-child(10){left:10%;width:3px;height:3px;animation-duration:5.8s;animation-delay:1.6s}
+.xmas-flake:nth-child(11){left:55%;width:3px;height:3px;animation-duration:6.2s;animation-delay:2.2s}
+.xmas-flake:nth-child(12){left:75%;width:4px;height:4px;animation-duration:7.8s;animation-delay:.5s}
+@keyframes xmasSnowFall{0%{transform:translateY(-10px);opacity:0}15%{opacity:.85}100%{transform:translateY(170px);opacity:0}}
+.xmas-modal.xmas-intro .xmas-flake{animation-duration:1.4s!important}
+.xmas-icon{width:32px;height:32px;color:#E8C25A;animation:xmasTwinkle 2.6s ease-in-out infinite}
+@keyframes xmasTwinkle{0%,100%{opacity:.75;transform:scale(1) rotate(0deg)}50%{opacity:1;transform:scale(1.14) rotate(8deg)}}
+.xmas-modal.xmas-intro .xmas-icon{animation:xmasIconBurst .9s ease-out}
+@keyframes xmasIconBurst{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.35) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0deg)}}
+.xmas-badge{display:inline-flex;align-items:center;gap:8px;background:#8F0E22;border:1px solid #C8102E;border-radius:999px;padding:6px 16px 6px 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FFF6E9}
+.xmas-modal-header h2{margin:2px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(28px,5vw,38px);letter-spacing:-.02em;color:#FFF6E9}
+.xmas-price{margin:2px 0 0;display:inline-flex;align-items:center;background:#E8C25A;color:#0E2A1F;border:1px solid #C79A3A;border-radius:999px;padding:6px 18px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px}
+.xmas-scroll{position:relative;overflow-y:auto;padding:20px 32px 8px;flex:1 1 auto;scroll-behavior:smooth}
+.xmas-section{padding:16px 0;border-bottom:1px dashed #2F8F5B}
+.xmas-section:last-child{border-bottom:none}
+.xmas-section h3{margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#E8C25A;display:flex;align-items:center;gap:8px}
+.xmas-section h3::before{content:"❅";color:#C8102E;font-size:16px}
+.xmas-dish{display:flex;flex-direction:column;gap:4px;padding:10px 0}
+.xmas-dish+.xmas-dish{border-top:1px dashed #163A28}
+.xmas-dish-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;color:#FFF6E9}
+.xmas-dish-desc{font-size:15px;color:#9FC2AE}
+.xmas-cta{display:flex;gap:12px;padding:16px 32px 20px;flex-shrink:0;border-top:1px solid #1C4A34}
+.xmas-cta a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:999px;font-weight:600;font-size:15px;text-align:center}
+.xmas-cta-wa{background:#2F8F5B;color:#FFF6E9}
+.xmas-cta-call{background:transparent;border:1.5px solid #E8C25A;color:#FFF6E9}
+.xmas-footnote{margin:0;padding:0 32px 22px;font-size:13px;color:#7FA390;text-align:center}
+body.xmas-lock{overflow:hidden}
+@media (max-width:480px){.xmas-modal-header{padding:18px 20px 0}.xmas-scroll{padding:16px 20px 8px}.xmas-cta{padding:14px 20px 18px;flex-direction:column}.xmas-footnote{padding:0 20px 18px}}
+@media (prefers-reduced-motion:reduce){.xmas-flake,.xmas-icon,.xmas-light,.xmas-ornament,.xmas-modal.xmas-intro,.xmas-modal.xmas-intro *{animation:none!important}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -242,14 +316,85 @@ Apri in Google Maps
 </div>
 </footer>
 
+<!-- POPUP MENU DI NATALE -->
+<div class="xmas-overlay" id="xmasOverlay" role="dialog" aria-modal="true" aria-labelledby="xmasTitle">
+<div class="xmas-modal" id="xmasModal">
+<div class="xmas-stripe" aria-hidden="true"></div>
+<div class="xmas-lights" aria-hidden="true"><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span><span class="xmas-light"></span></div>
+<button class="xmas-close" id="xmasClose" aria-label="Chiudi popup menù di Natale" type="button">×</button>
+<div class="xmas-modal-header">
+<div class="xmas-ornaments" aria-hidden="true"><span class="xmas-ornament"></span><span class="xmas-ornament"></span><span class="xmas-ornament"></span><span class="xmas-ornament"></span></div>
+<div class="xmas-snow" aria-hidden="true"><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span></div>
+<svg class="xmas-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2z"></path></svg>
+<span class="xmas-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFF6E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M5 9c3-3 6-3 7 0 1-3 4-3 7 0M4 15c4-3 7-3 8 0 1-3 4-3 8 0"></path></svg>Menù speciale</span>
+<h2 id="xmasTitle">Menù di Natale</h2>
+<p class="xmas-price">50&nbsp;€ a persona</p>
+</div>
+<div class="xmas-scroll" id="xmasScroll">
+<section class="xmas-section" id="xmasBenvenuto">
+<h3>Benvenuto</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Prosecco di benvenuto</span></div>
+</section>
+<section class="xmas-section" id="xmasAntipasti">
+<h3>Antipasti</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Sformato di porcini e mirtilli</span></div>
+<div class="xmas-dish"><span class="xmas-dish-name">Guancetta di suino Confit su nido di friarielli</span></div>
+</section>
+<section class="xmas-section" id="xmasPrimi">
+<h3>Primi</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Ravioli ripieni di burrata</span><span class="xmas-dish-desc">crema di cavolo nero, fonduta di scamorza e nocciole</span></div>
+<div class="xmas-dish"><span class="xmas-dish-name">Risotto alle castagne</span><span class="xmas-dish-desc">con pancetta e mela Golden glassata</span></div>
+</section>
+<section class="xmas-section" id="xmasSecondo">
+<h3>Secondo</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Filetto di suino pancettato e glassato all'arancia</span><span class="xmas-dish-desc">con patate novelle al forno</span></div>
+</section>
+<section class="xmas-section" id="xmasDolce">
+<h3>Dolce</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Tortino di panettone</span><span class="xmas-dish-desc">con crema pasticcera al Baileys</span></div>
+</section>
+<section class="xmas-section" id="xmasBere">
+<h3>Da bere (incluso)</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Acqua, vino, spumante, caffè e amari</span></div>
+</section>
+</div>
+<div class="xmas-cta">
+<a class="xmas-cta-wa" href="https://wa.me/393483311696?text=ciao%2C%20sono%20interessato%20al%20menu%20natalizio">WhatsApp</a>
+<a class="xmas-cta-call" href="tel:+393483311696">Chiama ora</a>
+</div>
+<p class="xmas-footnote">Disponibile su prenotazione. Comunicate allergie o intolleranze al personale.</p>
+</div>
+</div>
+<script>
+(function(){
+var overlay = document.getElementById('xmasOverlay');
+if(!overlay) return;
+var modal = document.getElementById('xmasModal');
+var closeBtn = document.getElementById('xmasClose');
+
+function openXmas(){
+  overlay.classList.add('xmas-open');
+  document.body.classList.add('xmas-lock');
+  modal.classList.add('xmas-intro');
+  window.setTimeout(function(){ modal.classList.remove('xmas-intro'); }, 3000);
+}
+function closeXmas(){
+  overlay.classList.remove('xmas-open');
+  document.body.classList.remove('xmas-lock');
+}
+closeBtn.addEventListener('click', closeXmas);
+overlay.addEventListener('click', function(e){ if(e.target === overlay) closeXmas(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('xmas-open')) closeXmas(); });
+
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', openXmas);
+} else {
+  openXmas();
+}
+})();
+</script>
+
 </div>
 
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F0933A","options":["#F0933A","#E0553A","#D8B26A","#C98B6B"],"section":"Stile"},"$preview":{"width":1440,"height":5000}}'>
-class Component extends DCLogic {
-  renderVals() {
-    return { accent: this.props.accent ?? '#F0933A' };
-  }
-}
-</script>
 </body>
 </html>
