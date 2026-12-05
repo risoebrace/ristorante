@@ -24,7 +24,7 @@ a:focus-visible{outline:2px solid #F4EBDD;outline-offset:3px}
 /* MENU DI NATALE - POPUP */
 .xmas-overlay{position:fixed;inset:0;background:rgba(6,10,8,.8);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:24px;z-index:9999;opacity:0;visibility:hidden;transition:opacity .35s ease;box-sizing:border-box}
 .xmas-overlay.xmas-open{opacity:1;visibility:visible}
-.xmas-modal{position:relative;width:min(640px,100%);max-height:min(88vh,800px);background:#0E2A1F;border:2px solid #E8C25A;border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px) scale(.96);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.3),opacity .35s ease;font-family:'DM Sans',system-ui,sans-serif}
+.xmas-modal{position:relative;width:min(640px,100%);max-height:min(97vh,820px);background:#0E2A1F;border:2px solid #E8C25A;border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px) scale(.96);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.3),opacity .35s ease;font-family:'DM Sans',system-ui,sans-serif}
 .xmas-overlay.xmas-open .xmas-modal{transform:translateY(0) scale(1);opacity:1}
 .xmas-modal.xmas-intro{animation:xmasGlow 1s ease-in-out 3}
 @keyframes xmasGlow{0%,100%{box-shadow:0 30px 90px rgba(0,0,0,.6);border-color:#E8C25A}50%{box-shadow:0 0 0 8px rgba(200,16,46,.35),0 30px 90px rgba(0,0,0,.6);border-color:#C8102E}}
@@ -37,10 +37,10 @@ a:focus-visible{outline:2px solid #F4EBDD;outline-offset:3px}
 @keyframes xmasLightGlow{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 .xmas-modal.xmas-intro .xmas-light{animation:xmasLightBlink .4s steps(1) infinite}
 @keyframes xmasLightBlink{0%,100%{opacity:1;transform:scale(1.2)}50%{opacity:.3;transform:scale(.8)}}
-.xmas-close{position:absolute;top:18px;right:16px;width:40px;height:40px;border-radius:50%;background:#0A1F17;border:1.5px solid #E8C25A;color:#FFF6E9;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:transform .2s ease,border-color .2s ease;padding:0}
+.xmas-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#0A1F17;border:1.5px solid #E8C25A;color:#FFF6E9;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:transform .2s ease,border-color .2s ease;padding:0}
 .xmas-close:hover{transform:scale(1.08) rotate(90deg);border-color:#C8102E}
-.xmas-modal-header{position:relative;padding:22px 32px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0;overflow:hidden}
-.xmas-ornaments{position:absolute;top:0;left:0;right:0;height:60px;pointer-events:none}
+.xmas-modal-header{position:relative;padding:10px 30px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;overflow:hidden}
+.xmas-ornaments{position:absolute;top:0;left:0;right:0;height:38px;pointer-events:none}
 .xmas-ornament{position:absolute;top:-36px;width:18px;height:22px;border-radius:50% 50% 46% 46%;transform-origin:top center;animation:xmasSwing 3.2s ease-in-out infinite}
 .xmas-ornament::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:2px;height:9px;background:#C79A3A}
 .xmas-ornament:nth-child(1){left:14%;background:#C8102E;animation-delay:.1s}
@@ -70,30 +70,40 @@ a:focus-visible{outline:2px solid #F4EBDD;outline-offset:3px}
 .xmas-flake:nth-child(12){left:75%;width:4px;height:4px;animation-duration:7.8s;animation-delay:.5s}
 @keyframes xmasSnowFall{0%{transform:translateY(-10px);opacity:0}15%{opacity:.85}100%{transform:translateY(170px);opacity:0}}
 .xmas-modal.xmas-intro .xmas-flake{animation-duration:1.4s!important}
-.xmas-icon{width:32px;height:32px;color:#E8C25A;animation:xmasTwinkle 2.6s ease-in-out infinite}
+.xmas-icon{width:20px;height:20px;color:#E8C25A;animation:xmasTwinkle 2.6s ease-in-out infinite}
 @keyframes xmasTwinkle{0%,100%{opacity:.75;transform:scale(1) rotate(0deg)}50%{opacity:1;transform:scale(1.14) rotate(8deg)}}
 .xmas-modal.xmas-intro .xmas-icon{animation:xmasIconBurst .9s ease-out}
 @keyframes xmasIconBurst{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.35) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0deg)}}
-.xmas-badge{display:inline-flex;align-items:center;gap:8px;background:#8F0E22;border:1px solid #C8102E;border-radius:999px;padding:6px 16px 6px 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FFF6E9}
-.xmas-modal-header h2{margin:2px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(28px,5vw,38px);letter-spacing:-.02em;color:#FFF6E9}
-.xmas-price{margin:2px 0 0;display:inline-flex;align-items:center;background:#E8C25A;color:#0E2A1F;border:1px solid #C79A3A;border-radius:999px;padding:6px 18px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px}
-.xmas-scroll{position:relative;overflow-y:auto;padding:20px 32px 8px;flex:1 1 auto;scroll-behavior:smooth}
-.xmas-section{padding:16px 0;border-bottom:1px dashed #2F8F5B}
+.xmas-badge{display:inline-flex;align-items:center;gap:6px;background:#8F0E22;border:1px solid #C8102E;border-radius:999px;padding:4px 12px 4px 8px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FFF6E9}
+.xmas-modal-header h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(19px,4vw,24px);letter-spacing:-.02em;color:#FFF6E9}
+.xmas-price{margin:0;display:inline-flex;align-items:center;background:#E8C25A;color:#0E2A1F;border:1px solid #C79A3A;border-radius:999px;padding:4px 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px}
+.xmas-menu-switch{display:flex;gap:6px;padding:3px 30px 0;flex-shrink:0;justify-content:center;flex-wrap:wrap}
+.xmas-switch-btn{background:transparent;border:1.5px solid #2F8F5B;color:#CFE3D7;padding:5px 12px;border-radius:999px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:11px;letter-spacing:.02em;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.xmas-switch-btn.xmas-switch-active{background:#E8C25A;border-color:#E8C25A;color:#0E2A1F}
+.xmas-menu-pane{display:none}
+.xmas-menu-pane.xmas-pane-active{display:block;column-count:2;column-gap:26px}
+@media (max-width:640px){.xmas-menu-pane.xmas-pane-active{column-count:1}}
+.xmas-scroll{position:relative;overflow-y:auto;padding:6px 30px 3px;flex:1 1 auto;scroll-behavior:smooth}
+.xmas-section{padding:5px 0;border-bottom:1px dashed #2F8F5B;break-inside:avoid}
 .xmas-section:last-child{border-bottom:none}
-.xmas-section h3{margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#E8C25A;display:flex;align-items:center;gap:8px}
-.xmas-section h3::before{content:"❅";color:#C8102E;font-size:16px}
-.xmas-dish{display:flex;flex-direction:column;gap:4px;padding:10px 0}
+.xmas-section h3{margin:0 0 3px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#E8C25A;display:flex;align-items:center;gap:5px}
+.xmas-section h3::before{content:"❅";color:#C8102E;font-size:12px}
+.xmas-dish{display:flex;flex-direction:column;gap:1px;padding:3px 0}
 .xmas-dish+.xmas-dish{border-top:1px dashed #163A28}
-.xmas-dish-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;color:#FFF6E9}
-.xmas-dish-desc{font-size:15px;color:#9FC2AE}
-.xmas-cta{display:flex;gap:12px;padding:16px 32px 20px;flex-shrink:0;border-top:1px solid #1C4A34}
-.xmas-cta a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:999px;font-weight:600;font-size:15px;text-align:center}
+.xmas-dish-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:12.5px;color:#FFF6E9;line-height:1.15}
+.xmas-dish-desc{font-size:11px;color:#9FC2AE;line-height:1.15}
+.xmas-placeholder{padding:18px 8px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.xmas-placeholder p{margin:0;font-size:13px;color:#CFE3D7}
+.xmas-placeholder a{align-self:center;background:#2F8F5B;color:#FFF6E9;padding:9px 18px;border-radius:999px;font-weight:600;font-size:12.5px}
+.xmas-cta{display:flex;gap:8px;padding:8px 30px 10px;flex-shrink:0;border-top:1px solid #1C4A34}
+.xmas-cta a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:999px;font-weight:600;font-size:12.5px;text-align:center}
 .xmas-cta-wa{background:#2F8F5B;color:#FFF6E9}
 .xmas-cta-call{background:transparent;border:1.5px solid #E8C25A;color:#FFF6E9}
-.xmas-footnote{margin:0;padding:0 32px 22px;font-size:13px;color:#7FA390;text-align:center}
+.xmas-footnote{margin:0;padding:0 30px 8px;font-size:9.5px;color:#7FA390;text-align:center}
 body.xmas-lock{overflow:hidden}
-@media (max-width:480px){.xmas-modal-header{padding:18px 20px 0}.xmas-scroll{padding:16px 20px 8px}.xmas-cta{padding:14px 20px 18px;flex-direction:column}.xmas-footnote{padding:0 20px 18px}}
+@media (max-width:480px){.xmas-overlay{padding:12px}.xmas-modal-header{padding:8px 16px 0}.xmas-menu-switch{padding:3px 16px 0}.xmas-scroll{padding:5px 16px 3px}.xmas-cta{padding:7px 16px 9px}.xmas-footnote{padding:0 16px 7px}}
 @media (prefers-reduced-motion:reduce){.xmas-flake,.xmas-icon,.xmas-light,.xmas-ornament,.xmas-modal.xmas-intro,.xmas-modal.xmas-intro *{animation:none!important}}
+
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -312,9 +322,14 @@ Prenota su WhatsApp
 <svg class="xmas-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2z"></path></svg>
 <span class="xmas-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFF6E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M5 9c3-3 6-3 7 0 1-3 4-3 7 0M4 15c4-3 7-3 8 0 1-3 4-3 8 0"></path></svg>Menù speciale</span>
 <h2 id="xmasTitle">Menù di Natale</h2>
-<p class="xmas-price">50&nbsp;€ a persona</p>
+<p class="xmas-price" id="xmasPrice">50&nbsp;€ a persona</p>
 </div>
+<nav class="xmas-menu-switch" aria-label="Scegli il menu">
+<button type="button" class="xmas-switch-btn xmas-switch-active" data-xmas-menu="natale">🎄 Natale</button>
+<button type="button" class="xmas-switch-btn" data-xmas-menu="sansilvestro">🎆 San Silvestro</button>
+</nav>
 <div class="xmas-scroll" id="xmasScroll">
+<div class="xmas-menu-pane xmas-pane-active" data-xmas-pane="natale">
 <section class="xmas-section" id="xmasBenvenuto">
 <h3>Benvenuto</h3>
 <div class="xmas-dish"><span class="xmas-dish-name">Prosecco di benvenuto</span></div>
@@ -342,8 +357,33 @@ Prenota su WhatsApp
 <div class="xmas-dish"><span class="xmas-dish-name">Acqua, vino, spumante, caffè e amari</span></div>
 </section>
 </div>
+<div class="xmas-menu-pane" data-xmas-pane="sansilvestro" hidden>
+<section class="xmas-section">
+<h3>Benvenuto</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Prosecco di benvenuto</span></div>
+<div class="xmas-dish"><span class="xmas-dish-name">Polipetti cacciuccati con crema di stracciatella</span></div>
+<div class="xmas-dish"><span class="xmas-dish-name">Sushi roll di Angus, Philadelphia e crema di porcini</span></div>
+</section>
+<section class="xmas-section">
+<h3>Primi</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Tagliolini rosso, cuore di gamberi e tartare con scorza di lime</span></div>
+<div class="xmas-dish"><span class="xmas-dish-name">Risotto con pancetta, more e scaglie di pecorino</span></div>
+</section>
+<section class="xmas-section">
+<h3>Secondi alla brace</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Polpo alla brace con crema di lenticchie</span></div>
+<div class="xmas-dish"><span class="xmas-dish-name">Medaglione di suino alla brace con riduzione al melograno</span></div>
+</section>
+<section class="xmas-section">
+<h3>Dolce e brindisi</h3>
+<div class="xmas-dish"><span class="xmas-dish-name">Cheesecake al caramello salato</span></div>
+<div class="xmas-dish"><span class="xmas-dish-name">Spumante del buon augurio</span></div>
+<div class="xmas-dish"><span class="xmas-dish-name">Acqua, vino, caffè e amari</span></div>
+</section>
+</div>
+</div>
 <div class="xmas-cta">
-<a class="xmas-cta-wa" href="https://wa.me/393483311696?text=ciao%2C%20sono%20interessato%20al%20menu%20natalizio">WhatsApp</a>
+<a class="xmas-cta-wa" id="xmasCtaWa" href="https://wa.me/393483311696?text=ciao%2C%20sono%20interessato%20al%20menu%20natalizio">WhatsApp</a>
 <a class="xmas-cta-call" href="tel:+393483311696">Chiama ora</a>
 </div>
 <p class="xmas-footnote">Disponibile su prenotazione. Comunicate allergie o intolleranze al personale.</p>
@@ -355,6 +395,16 @@ var overlay = document.getElementById('xmasOverlay');
 if(!overlay) return;
 var modal = document.getElementById('xmasModal');
 var closeBtn = document.getElementById('xmasClose');
+var scrollBox = document.getElementById('xmasScroll');
+var switchBtns = overlay.querySelectorAll('.xmas-switch-btn');
+var panes = overlay.querySelectorAll('.xmas-menu-pane');
+var titleEl = document.getElementById('xmasTitle');
+var priceEl = document.getElementById('xmasPrice');
+var waEl = document.getElementById('xmasCtaWa');
+var xmasMenuData = {
+  natale: { title: 'Menù di Natale', price: '50 € a persona', wa: 'https://wa.me/393483311696?text=ciao%2C%20sono%20interessato%20al%20menu%20natalizio' },
+  sansilvestro: { title: 'San Silvestro 2026', price: '65 € a persona', wa: 'https://wa.me/393483311696?text=ciao%2C%20sono%20interessato%20al%20menu%20di%20San%20Silvestro' }
+};
 
 function openXmas(){
   overlay.classList.add('xmas-open');
@@ -369,6 +419,25 @@ function closeXmas(){
 closeBtn.addEventListener('click', closeXmas);
 overlay.addEventListener('click', function(e){ if(e.target === overlay) closeXmas(); });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('xmas-open')) closeXmas(); });
+
+for (var i = 0; i < switchBtns.length; i++){
+  switchBtns[i].addEventListener('click', function(ev){
+    var key = ev.currentTarget.getAttribute('data-xmas-menu');
+    for (var j = 0; j < switchBtns.length; j++){ switchBtns[j].classList.remove('xmas-switch-active'); }
+    ev.currentTarget.classList.add('xmas-switch-active');
+    for (var k = 0; k < panes.length; k++){
+      var match = panes[k].getAttribute('data-xmas-pane') === key;
+      panes[k].classList.toggle('xmas-pane-active', match);
+      panes[k].hidden = !match;
+    }
+    if (xmasMenuData[key]){
+      titleEl.textContent = xmasMenuData[key].title;
+      priceEl.textContent = xmasMenuData[key].price;
+      if (waEl) waEl.setAttribute('href', xmasMenuData[key].wa);
+    }
+    if (scrollBox) scrollBox.scrollTop = 0;
+  });
+}
 
 if (document.readyState === 'loading'){
   document.addEventListener('DOMContentLoaded', openXmas);
